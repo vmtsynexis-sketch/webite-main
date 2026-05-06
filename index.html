@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VMTSynexis — Future-Ready Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#D4AF37;
+  --gold-light:#F0CC55;
+  --gold-pale:#FFF4C2;
+  --gold-dark:#8B7520;
+  --black:#080808;
+  --black-2:#0F0F0F;
+  --black-3:#161616;
+  --black-4:#1E1E1E;
+  --black-5:#2A2A2A;
+  --gray:#888;
+  --gray-light:#BBB;
+  --white:#F8F6F0;
+  --font-head:'Cinzel',serif;
+  --font-body:'Raleway',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --trans:.3s ease;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:400;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ——— NAV ——— */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:background var(--trans),border-color var(--trans);border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(8,8,8,.97);border-color:rgba(212,175,55,.2);backdrop-filter:blur(16px)}
+.nav-logo{font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--gold);letter-spacing:.05em;cursor:pointer;display:flex;align-items:center;gap:10px}
+.nav-logo span{color:var(--white)}
+.logo-mark{width:38px;height:38px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:900;font-size:.9rem;color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-light);transition:color var(--trans);cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--black)!important;padding:.5rem 1.4rem;font-weight:700!important;transition:background var(--trans)!important}
+.nav-cta:hover{background:var(--gold-light)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--gold);transition:var(--trans);display:block}
+.mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(8,8,8,.98);border-bottom:1px solid rgba(212,175,55,.2);padding:1.5rem 5%;z-index:999;flex-direction:column;gap:1.2rem}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:.9rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-light);cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:1rem}
+.mobile-nav a:last-child{border:none}
+
+/* ——— HERO ——— */
+#home{position:relative;overflow:hidden}
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(212,175,55,.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{max-width:680px;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(212,175,55,.3);padding:.4rem 1rem;margin-bottom:2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:rgba(212,175,55,.04)}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.6rem,6vw,5rem);font-weight:900;line-height:1.05;margin-bottom:1.5rem;letter-spacing:-.01em}
+.hero h1 .gold{color:var(--gold)}
+.hero p{font-size:1.1rem;color:var(--gray-light);max-width:520px;margin-bottom:2.5rem;line-height:1.8;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--black);padding:.85rem 2rem;font-family:var(--font-body);font-weight:700;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:background var(--trans),transform var(--trans);display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold);padding:.85rem 2rem;font-family:var(--font-body);font-weight:700;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--gold);cursor:pointer;transition:all var(--trans);display:inline-flex;align-items:center;gap:.5rem}
+.btn-outline:hover{background:rgba(212,175,55,.08);transform:translateY(-2px)}
+.hero-stats{margin-top:4rem;display:flex;gap:3rem;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--gold)}
+.stat-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gray);margin-top:.2rem}
+.hero-visual{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:42%;max-width:560px;opacity:.6}
+.code-block{background:var(--black-3);border:1px solid rgba(212,175,55,.2);padding:1.8rem;font-family:var(--font-mono);font-size:.8rem;line-height:2;position:relative}
+.code-block::before{content:'VMTSynexis.init()';position:absolute;top:-1px;left:1.5rem;transform:translateY(-50%);background:var(--gold);color:var(--black);font-size:.7rem;letter-spacing:.1em;padding:.2rem .8rem;font-weight:700}
+.code-line{display:flex;gap:1rem;color:var(--gray)}
+.code-line .kw{color:#C792EA}
+.code-line .fn{color:var(--gold)}
+.code-line .str{color:#C3E88D}
+.code-line .cm{color:#546E7A}
+.code-cursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:middle;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ——— SECTION BASE ——— */
+section{padding:6rem 5%}
+.section-label{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+.section-label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--gold);opacity:.4}
+.section-title{font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+.section-sub{color:var(--gray-light);font-size:1rem;max-width:560px;font-weight:300;margin-bottom:3rem;line-height:1.8}
+.gold{color:var(--gold)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.3),transparent);margin:0 5%}
+
+/* ——— ABOUT (HOME) ——— */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-box{background:var(--black-3);border:1px solid rgba(212,175,55,.2);height:420px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.about-img-box::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,.05),transparent)}
+.about-corner{position:absolute;width:50px;height:50px;border-color:var(--gold)}
+.about-corner.tl{top:-.5rem;left:-.5rem;border-top:2px solid;border-left:2px solid}
+.about-corner.br{bottom:-.5rem;right:-.5rem;border-bottom:2px solid;border-right:2px solid}
+.about-initials{font-family:var(--font-head);font-size:6rem;font-weight:900;color:rgba(212,175,55,.12);letter-spacing:-.05em}
+.about-tag{position:absolute;bottom:1.5rem;right:1.5rem;background:var(--gold);color:var(--black);padding:.5rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.1em}
+.about-text p{color:var(--gray-light);font-weight:300;margin-bottom:1.2rem;line-height:1.9}
+.values-list{margin-top:2rem;display:flex;flex-direction:column;gap:.8rem}
+.value-item{display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--gray-light)}
+.value-item::before{content:'◆';color:var(--gold);font-size:.6rem;flex-shrink:0}
+
+/* ——— SERVICES ——— */
+#services-section{background:var(--black-2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.service-card{background:var(--black-3);border:1px solid rgba(212,175,55,.12);padding:2.5rem;position:relative;overflow:hidden;transition:border-color var(--trans),transform var(--trans);cursor:pointer;group:true}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--trans)}
+.service-card:hover{border-color:rgba(212,175,55,.35);transform:translateY(-4px)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;font-size:1.5rem}
+.service-card h3{font-family:var(--font-head);font-size:1.15rem;font-weight:600;margin-bottom:.8rem;color:var(--white)}
+.service-card p{color:var(--gray);font-size:.9rem;line-height:1.75;font-weight:300}
+.service-tags{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{font-size:.7rem;letter-spacing:.1em;padding:.3rem .7rem;border:1px solid rgba(212,175,55,.2);color:var(--gold);text-transform:uppercase}
+
+/* ——— WHY CHOOSE US ——— */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.why-item{text-align:center;padding:2.5rem 1.5rem}
+.why-num{font-family:var(--font-head);font-size:3.5rem;font-weight:900;color:rgba(212,175,55,.15);line-height:1;margin-bottom:.5rem}
+.why-item h3{font-family:var(--font-head);font-size:1.05rem;font-weight:600;margin-bottom:.7rem;color:var(--white)}
+.why-item p{color:var(--gray);font-size:.88rem;line-height:1.75;font-weight:300}
+
+/* ——— PORTFOLIO ——— */
+.portfolio-filter{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{background:transparent;border:1px solid rgba(212,175,55,.2);color:var(--gray);padding:.5rem 1.3rem;font-family:var(--font-body);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all var(--trans)}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.port-card{background:var(--black-3);border:1px solid rgba(212,175,55,.12);overflow:hidden;transition:border-color var(--trans),transform var(--trans)}
+.port-card:hover{border-color:rgba(212,175,55,.4);transform:translateY(-4px)}
+.port-img{height:200px;background:var(--black-4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.port-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:2rem;font-weight:700;color:rgba(212,175,55,.2);background:linear-gradient(135deg,var(--black-4),var(--black-5))}
+.port-overlay{position:absolute;inset:0;background:rgba(212,175,55,.85);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--trans)}
+.port-card:hover .port-overlay{opacity:1}
+.port-overlay-btn{background:var(--black);color:var(--gold);padding:.6rem 1.4rem;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer}
+.port-info{padding:1.5rem}
+.port-info h3{font-family:var(--font-head);font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.port-info p{color:var(--gray);font-size:.85rem;line-height:1.7;font-weight:300;margin-bottom:1rem}
+.port-tech{display:flex;flex-wrap:wrap;gap:.4rem}
+.tech-tag{font-size:.68rem;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.15);color:var(--gold);padding:.25rem .6rem;letter-spacing:.08em}
+
+/* ——— TESTIMONIALS ——— */
+#testimonials{background:var(--black-2)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.testi-card{background:var(--black-3);border:1px solid rgba(212,175,55,.12);padding:2rem;position:relative}
+.testi-card::before{content:'"';position:absolute;top:1rem;right:1.5rem;font-family:var(--font-head);font-size:5rem;color:rgba(212,175,55,.08);line-height:1}
+.testi-stars{color:var(--gold);font-size:.85rem;margin-bottom:1rem;letter-spacing:.1em}
+.testi-card p{color:var(--gray-light);font-size:.9rem;line-height:1.8;font-weight:300;margin-bottom:1.5rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap.8rem;gap:.8rem}
+.testi-avatar{width:42px;height:42px;border-radius:50%;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:.75rem;color:var(--gold);font-weight:700;flex-shrink:0}
+.testi-author-info strong{font-size:.9rem;display:block;color:var(--white)}
+.testi-author-info span{font-size:.78rem;color:var(--gray)}
+
+/* ——— CTA BANNER ——— */
+.cta-banner{background:var(--gold);padding:5rem 5%;text-align:center}
+.cta-banner h2{font-family:var(--font-head);font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--black);margin-bottom:1rem}
+.cta-banner p{color:rgba(0,0,0,.65);max-width:500px;margin:0 auto 2.5rem;font-size:1rem}
+.btn-dark{background:var(--black);color:var(--gold);padding:.9rem 2.5rem;font-family:var(--font-body);font-weight:700;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:background var(--trans),transform var(--trans)}
+.btn-dark:hover{background:var(--black-3);transform:translateY(-2px)}
+
+/* ——— ABOUT PAGE ——— */
+.about-hero{padding:10rem 5% 5rem;background:linear-gradient(180deg,rgba(212,175,55,.04) 0%,transparent 100%)}
+.founder-section{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
+.founder-card{background:var(--black-3);border:1px solid rgba(212,175,55,.2);padding:3rem;text-align:center;position:relative}
+.founder-avatar{width:120px;height:120px;border-radius:50%;background:rgba(212,175,55,.1);border:2px solid var(--gold);margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:2.5rem;color:var(--gold);font-weight:700}
+.founder-card h3{font-family:var(--font-head);font-size:1.4rem;font-weight:700;margin-bottom:.3rem}
+.founder-card .role{color:var(--gold);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5rem}
+.founder-card p{color:var(--gray);font-size:.85rem;line-height:1.8;font-weight:300}
+.founder-social{margin-top:1.5rem;display:flex;justify-content:center;gap:1rem}
+.social-btn{width:36px;height:36px;border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.8rem;transition:all var(--trans);cursor:pointer}
+.social-btn:hover{background:var(--gold);color:var(--black)}
+.mission-vision{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.mv-card{background:var(--black-3);border:1px solid rgba(212,175,55,.15);padding:2.5rem}
+.mv-card h3{font-family:var(--font-head);font-size:1.2rem;font-weight:600;color:var(--gold);margin-bottom:1rem}
+.mv-card p{color:var(--gray-light);font-size:.9rem;line-height:1.8;font-weight:300}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.val-card{background:var(--black-3);border:1px solid rgba(212,175,55,.12);padding:2rem;text-align:center;transition:border-color var(--trans),transform var(--trans)}
+.val-card:hover{border-color:rgba(212,175,55,.4);transform:translateY(-3px)}
+.val-icon{font-size:2rem;margin-bottom:1rem}
+.val-card h4{font-family:var(--font-head);font-size:.95rem;font-weight:600;margin-bottom:.5rem;color:var(--white)}
+.val-card p{color:var(--gray);font-size:.82rem;line-height:1.7;font-weight:300}
+
+/* ——— SERVICES PAGE ——— */
+.services-hero{padding:10rem 5% 5rem;background:linear-gradient(180deg,rgba(212,175,55,.04) 0%,transparent 100%)}
+.service-category{margin-bottom:4rem}
+.cat-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(212,175,55,.15)}
+.cat-header h2{font-family:var(--font-head);font-size:1.8rem;font-weight:700}
+.cat-num{font-family:var(--font-head);font-size:3rem;font-weight:900;color:rgba(212,175,55,.15);line-height:1}
+.service-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.svc-item{background:var(--black-3);border:1px solid rgba(212,175,55,.12);padding:2rem;transition:border-color var(--trans)}
+.svc-item:hover{border-color:rgba(212,175,55,.35)}
+.svc-item h4{font-family:var(--font-head);font-size:1rem;font-weight:600;margin-bottom:.6rem;color:var(--white)}
+.svc-item p{color:var(--gray);font-size:.85rem;line-height:1.75;font-weight:300}
+.svc-features{margin-top:1rem;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.svc-features li{font-size:.82rem;color:var(--gray-light);display:flex;align-items:center;gap:.6rem}
+.svc-features li::before{content:'→';color:var(--gold);font-size:.7rem}
+.process-section{background:var(--black-2);padding:5rem}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;top:30px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.2}
+.step{text-align:center;padding:2rem 1rem;position:relative}
+.step-num{width:60px;height:60px;border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--gold);background:var(--black-2)}
+.step h4{font-size:.9rem;font-weight:600;margin-bottom:.4rem;color:var(--white);font-family:var(--font-head)}
+.step p{font-size:.8rem;color:var(--gray);font-weight:300}
+
+/* ——— PORTFOLIO PAGE ——— */
+.portfolio-hero{padding:10rem 5% 5rem}
+
+/* ——— CONTACT PAGE ——— */
+.contact-hero{padding:10rem 5% 4rem;background:linear-gradient(180deg,rgba(212,175,55,.04) 0%,transparent 100%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;padding:0 5% 6rem;align-items:start}
+.contact-info h3{font-family:var(--font-head);font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
+.contact-info p{color:var(--gray-light);font-size:.9rem;font-weight:300;margin-bottom:2.5rem;line-height:1.8}
+.contact-items{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem}
+.contact-icon{width:44px;height:44px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+.contact-item strong{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.2rem}
+.contact-item span{color:var(--gray-light);font-size:.9rem}
+.social-links{display:flex;gap:.8rem;flex-wrap:wrap}
+.soc-link{width:42px;height:42px;border:1px solid rgba(212,175,55,.25);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.85rem;transition:all var(--trans);cursor:pointer;text-decoration:none}
+.soc-link:hover{background:var(--gold);color:var(--black)}
+.contact-form-wrap{background:var(--black-3);border:1px solid rgba(212,175,55,.2);padding:3rem}
+.form-title{font-family:var(--font-head);font-size:1.4rem;font-weight:700;margin-bottom:.4rem}
+.form-sub{color:var(--gray);font-size:.85rem;margin-bottom:2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.form-group label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.2);color:var(--white);padding:.85rem 1rem;font-family:var(--font-body);font-size:.9rem;font-weight:400;outline:none;transition:border-color var(--trans);width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--black-3);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-status{padding:1rem;text-align:center;font-size:.85rem;margin-top:1rem;display:none}
+.form-status.success{background:rgba(0,255,100,.08);border:1px solid rgba(0,255,100,.2);color:#5eff99;display:block}
+.form-status.error{background:rgba(255,80,80,.08);border:1px solid rgba(255,80,80,.2);color:#ff7070;display:block}
+.map-wrap{padding:0 5% 6rem}
+.map-container{background:var(--black-3);border:1px solid rgba(212,175,55,.2);height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.map-placeholder{text-align:center}
+.map-placeholder p{color:var(--gray);font-size:.9rem;margin-top:.5rem}
+.map-icon{font-size:3rem;margin-bottom:.5rem}
+
+/* ——— BLOG ——— */
+.blog-hero{padding:10rem 5% 4rem}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;padding:0 5% 6rem}
+.blog-card{background:var(--black-3);border:1px solid rgba(212,175,55,.12);overflow:hidden;transition:border-color var(--trans),transform var(--trans);cursor:pointer}
+.blog-card:hover{border-color:rgba(212,175,55,.4);transform:translateY(-4px)}
+.blog-img{height:180px;background:linear-gradient(135deg,var(--black-4),var(--black-5));display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.blog-cat{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--black);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;font-weight:700}
+.blog-body{padding:1.5rem}
+.blog-date{font-size:.75rem;color:var(--gray);letter-spacing:.1em;margin-bottom:.6rem}
+.blog-card h3{font-family:var(--font-head);font-size:1.05rem;font-weight:600;margin-bottom:.7rem;line-height:1.4}
+.blog-card p{color:var(--gray);font-size:.85rem;line-height:1.75;font-weight:300}
+.blog-read{color:var(--gold);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-top:1rem;display:flex;align-items:center;gap:.5rem;font-weight:600}
+
+/* ——— FOOTER ——— */
+footer{background:var(--black-2);border-top:1px solid rgba(212,175,55,.15);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{color:var(--gray);font-size:.85rem;line-height:1.8;margin:1rem 0 1.5rem;font-weight:300}
+.footer-col h4{font-family:var(--font-head);font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col ul li a,.footer-col ul li{color:var(--gray);font-size:.85rem;cursor:pointer;transition:color var(--trans)}
+.footer-col ul li a:hover,.footer-col ul li:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-bottom p{color:var(--gray);font-size:.8rem}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{color:var(--gray);font-size:.8rem;cursor:pointer;transition:color var(--trans)}
+.footer-bottom-links a:hover{color:var(--gold)}
+
+/* ——— WHATSAPP FLOAT ——— */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:9999;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.3);cursor:pointer;transition:transform var(--trans),box-shadow var(--trans);text-decoration:none}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.4)}
+.wa-float svg{width:28px;height:28px;fill:white}
+.wa-tooltip{position:absolute;right:70px;background:var(--black-3);color:var(--white);font-size:.8rem;padding:.4rem .9rem;white-space:nowrap;border:1px solid rgba(212,175,55,.2);opacity:0;pointer-events:none;transition:opacity var(--trans)}
+.wa-float:hover .wa-tooltip{opacity:1}
+
+/* ——— SCROLL TO TOP ——— */
+.scroll-top{position:fixed;bottom:5.5rem;right:2rem;z-index:9998;width:42px;height:42px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);font-size:1rem;transition:all var(--trans);opacity:0;pointer-events:none}
+.scroll-top.visible{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--gold);color:var(--black)}
+
+/* ——— ANIMATIONS ——— */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:900px){
+  .hero-visual{display:none}
+  .about-grid,.founder-section,.contact-grid{grid-template-columns:1fr}
+  .mission-vision{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .process-section{padding:3rem 5%}
+  .process-steps::before{display:none}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:4rem 5%}
+  .hero-stats{gap:2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="navigateTo('home')">
+    <div class="logo-mark">VM</div>
+    VMT<span>Synexis</span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="navigateTo('home')" class="active" data-page="home">Home</a></li>
+    <li><a onclick="navigateTo('about')" data-page="about">About</a></li>
+    <li><a onclick="navigateTo('services')" data-page="services">Services</a></li>
+    <li><a onclick="navigateTo('portfolio')" data-page="portfolio">Portfolio</a></li>
+    <li><a onclick="navigateTo('blog')" data-page="blog">Blog</a></li>
+    <li><a onclick="navigateTo('contact')" class="nav-cta" data-page="contact">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a onclick="navigateTo('home');closeMobileNav()">Home</a>
+  <a onclick="navigateTo('about');closeMobileNav()">About</a>
+  <a onclick="navigateTo('services');closeMobileNav()">Services</a>
+  <a onclick="navigateTo('portfolio');closeMobileNav()">Portfolio</a>
+  <a onclick="navigateTo('blog');closeMobileNav()">Blog</a>
+  <a onclick="navigateTo('contact');closeMobileNav()" style="color:var(--gold)">Get Quote →</a>
+</div>
+
+<!-- ============================================================ HOME PAGE ============================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Future-Ready Digital Solutions</div>
+      <h1>Build Smarter.<br>Scale <span class="gold">Faster.</span><br>Grow Boldly.</h1>
+      <p>VMTSynexis crafts premium web, mobile &amp; software solutions that transform your vision into powerful digital reality. Trusted by businesses across India.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navigateTo('contact')">Get Free Quote ↗</button>
+        <button class="btn-outline" onclick="navigateTo('portfolio')">View Our Work</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Projects Done</span></div>
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Happy Clients</span></div>
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Years Experience</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-block">
+        <div class="code-line"><span class="kw">const</span>&nbsp;<span class="fn">project</span>&nbsp;=&nbsp;<span class="fn">VMTSynexis</span>.create({'{'}</div>
+        <div class="code-line">&nbsp;&nbsp;<span class="str">"type"</span>:&nbsp;<span class="str">"digital_solution"</span>,</div>
+        <div class="code-line">&nbsp;&nbsp;<span class="str">"quality"</span>:&nbsp;<span class="str">"premium"</span>,</div>
+        <div class="code-line">&nbsp;&nbsp;<span class="str">"delivery"</span>:&nbsp;<span class="str">"on_time"</span>,</div>
+        <div class="code-line">&nbsp;&nbsp;<span class="str">"support"</span>:&nbsp;<span class="str">"24_7"</span></div>
+        <div class="code-line">{'}'});</div>
+        <div class="code-line"><span class="cm">// Building your future...</span>&nbsp;<span class="code-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SNIPPET -->
+  <div class="divider"></div>
+  <section>
+    <div class="about-grid">
+      <div class="about-img-wrap fade-up">
+        <div class="about-img-box">
+          <div class="about-corner tl"></div>
+          <div class="about-corner br"></div>
+          <div class="about-initials">VMT</div>
+          <div class="about-tag">Est. Chennai, India</div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Driven by <span class="gold">Innovation,</span> Built on Trust</h2>
+        <div class="about-text">
+          <p>VMTSynexis is a full-stack digital agency founded by <strong>M Vishal</strong> with a passion for building cutting-edge technology solutions. We partner with startups, SMEs, and enterprises to craft digital experiences that don't just look great — they perform.</p>
+          <p>From static websites to complex SaaS platforms, from Android apps to cross-platform mobile solutions, we bring your vision to life with precision and creativity.</p>
+        </div>
+        <div class="values-list">
+          <div class="value-item">Quality-first development with modern tech stack</div>
+          <div class="value-item">Transparent process &amp; on-time delivery</div>
+          <div class="value-item">Post-launch support &amp; maintenance</div>
+          <div class="value-item">Scalable solutions built for your growth</div>
+        </div>
+        <br>
+        <button class="btn-outline" onclick="navigateTo('about')" style="margin-top:1.5rem">Meet Our Team →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <div class="divider"></div>
+  <section id="services-section">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our <span class="gold">Services</span></h2>
+    <p class="section-sub">End-to-end digital solutions tailored for modern businesses. Whatever you need built, we build it right.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🌐</div>
+        <h3>Web Development</h3>
+        <p>From sleek static brochure sites to powerful e-commerce platforms — we build fast, responsive, and SEO-optimized websites that convert visitors to customers.</p>
+        <div class="service-tags">
+          <span class="tag">Static</span><span class="tag">Dynamic</span><span class="tag">E-Commerce</span><span class="tag">CMS</span>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📱</div>
+        <h3>Mobile App Development</h3>
+        <p>Native Android, iOS, and cross-platform apps built with Flutter &amp; React Native. Smooth UX, offline-ready, and built to scale with your user base.</p>
+        <div class="service-tags">
+          <span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Flutter</span><span class="tag">React Native</span>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💻</div>
+        <h3>Web Applications</h3>
+        <p>Complex CRM systems, admin dashboards, SaaS products — we architect and develop full-stack web applications that power your business operations.</p>
+        <div class="service-tags">
+          <span class="tag">CRM</span><span class="tag">Dashboard</span><span class="tag">SaaS</span><span class="tag">API</span>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Pixel-perfect design systems, wireframes, and prototypes. We craft interfaces that are not just beautiful but deeply intuitive and user-centered.</p>
+        <div class="service-tags">
+          <span class="tag">Figma</span><span class="tag">Wireframe</span><span class="tag">Prototype</span><span class="tag">Design System</span>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">⚙️</div>
+        <h3>Backend &amp; API Dev</h3>
+        <p>Robust, scalable backend systems with Node.js, Express, Django. REST APIs, authentication, databases — everything your app needs to run reliably.</p>
+        <div class="service-tags">
+          <span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">MongoDB</span><span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📈</div>
+        <h3>SEO &amp; Digital Growth</h3>
+        <p>Technical SEO, Google Analytics, performance optimization. We make sure your digital presence is found, seen, and drives measurable growth.</p>
+        <div class="service-tags">
+          <span class="tag">SEO</span><span class="tag">Analytics</span><span class="tag">Performance</span><span class="tag">Growth</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-primary" onclick="navigateTo('services')">Explore All Services →</button>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <div class="divider"></div>
+  <section>
+    <div class="section-label">Why VMTSynexis</div>
+    <h2 class="section-title" style="text-align:center">What Makes Us <span class="gold">Different</span></h2>
+    <div class="why-grid" style="margin-top:3rem">
+      <div class="why-item fade-up">
+        <div class="why-num">01</div>
+        <h3>Cutting-Edge Tech</h3>
+        <p>We use the latest frameworks, tools &amp; best practices to deliver solutions that are modern, fast, and future-proof.</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">02</div>
+        <h3>On-Time Delivery</h3>
+        <p>We respect your deadlines. Every project is planned meticulously with clear milestones and transparent progress updates.</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">03</div>
+        <h3>Transparent Pricing</h3>
+        <p>No hidden fees. You know exactly what you're paying for before we start. Fair, competitive rates for premium work.</p>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-num">04</div>
+        <h3>Full Support</h3>
+        <p>We don't disappear after delivery. Our team provides post-launch support, maintenance, and continuous improvement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO PREVIEW -->
+  <div class="divider"></div>
+  <section style="background:var(--black-2)">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Recent <span class="gold">Projects</span></h2>
+    <p class="section-sub">A glimpse into what we've built. Every project tells a story of collaboration, innovation, and results.</p>
+    <div class="portfolio-grid">
+      <div class="port-card fade-up">
+        <div class="port-img"><div class="port-img-inner">ShopNow</div><div class="port-overlay"><button class="port-overlay-btn" onclick="navigateTo('portfolio')">View Project</button></div></div>
+        <div class="port-info">
+          <h3>ShopNow E-Commerce Platform</h3>
+          <p>A full-featured e-commerce platform with payment gateway, inventory management &amp; admin dashboard.</p>
+          <div class="port-tech"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up">
+        <div class="port-img"><div class="port-img-inner">CRM Pro</div><div class="port-overlay"><button class="port-overlay-btn" onclick="navigateTo('portfolio')">View Project</button></div></div>
+        <div class="port-info">
+          <h3>CRM Pro — Sales Management</h3>
+          <p>A comprehensive CRM system for tracking leads, managing clients, and automating follow-ups for a B2B company.</p>
+          <div class="port-tech"><span class="tech-tag">React</span><span class="tech-tag">Express</span><span class="tech-tag">MySQL</span><span class="tech-tag">JWT</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up">
+        <div class="port-img"><div class="port-img-inner">FitTrack</div><div class="port-overlay"><button class="port-overlay-btn" onclick="navigateTo('portfolio')">View Project</button></div></div>
+        <div class="port-info">
+          <h3>FitTrack Mobile App</h3>
+          <p>A cross-platform fitness tracking app with workout plans, nutrition logging &amp; progress analytics.</p>
+          <div class="port-tech"><span class="tech-tag">Flutter</span><span class="tech-tag">Firebase</span><span class="tech-tag">Dart</span><span class="tech-tag">REST API</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-outline" onclick="navigateTo('portfolio')">View All Projects →</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <div class="divider"></div>
+  <section id="testimonials">
+    <div class="section-label">Client Love</div>
+    <h2 class="section-title">What Our <span class="gold">Clients Say</span></h2>
+    <div class="testi-grid" style="margin-top:3rem">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>VMTSynexis built our e-commerce platform from scratch and it exceeded every expectation. The attention to detail and speed of delivery was remarkable. Highly recommend!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div class="testi-author-info"><strong>Rahul Kumar</strong><span>CEO, RetailPlus, Bangalore</span></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>The mobile app they developed for us is clean, fast, and our users love it. Vishal and his team communicated throughout the project. Worth every rupee!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div class="testi-author-info"><strong>Priya Mehta</strong><span>Founder, HealthFirst App</span></div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p>Our CRM system transformed how we manage sales. VMTSynexis understood our complex requirements and delivered a solution that works perfectly for our team.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AS</div>
+          <div class="testi-author-info"><strong>Arjun Sharma</strong><span>Director, SalesForce India</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to Build Something Amazing?</h2>
+    <p>Let's turn your idea into a powerful digital product. Get a free consultation today.</p>
+    <button class="btn-dark" onclick="navigateTo('contact')">Start Your Project →</button>
+  </div>
+
+</div><!-- /page-home -->
+
+<!-- ============================================================ ABOUT PAGE ============================================================ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="section-label">Our Story</div>
+    <h1 class="section-title">About <span class="gold">VMTSynexis</span></h1>
+    <p class="section-sub">Born from a passion for technology and a drive to help businesses grow through smart digital solutions.</p>
+  </div>
+
+  <section style="padding-top:2rem">
+    <div class="founder-section">
+      <div class="founder-card fade-up">
+        <div class="founder-avatar">MV</div>
+        <h3>M Vishal</h3>
+        <div class="role">Founder &amp; CEO</div>
+        <p>A full-stack developer and digital entrepreneur with a vision to deliver world-class technology solutions to businesses of all sizes. Vishal founded VMTSynexis to bridge the gap between great ideas and great digital products.</p>
+        <div class="founder-social">
+          <div class="social-btn" title="LinkedIn">in</div>
+          <div class="social-btn" title="GitHub">gh</div>
+          <div class="social-btn" title="Twitter">tw</div>
+          <div class="social-btn" title="Instagram">ig</div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">How <span class="gold">VMTSynexis</span> Started</h2>
+        <div class="about-text">
+          <p>VMTSynexis was born from a simple belief: every business, big or small, deserves access to top-tier digital solutions. Founded by M Vishal in Chennai, the company started as a freelance web development venture before growing into a full-fledged digital agency.</p>
+          <p>What began as a one-person mission to help local businesses go digital has evolved into a team delivering complex web apps, mobile applications, and SaaS products for clients across India.</p>
+          <p>The name "VMTSynexis" reflects our philosophy — "Synexis" meaning connection and synthesis, combined with VMT (Vishal's initials), representing the personal commitment every project receives.</p>
+        </div>
+        <div class="mission-vision">
+          <div class="mv-card">
+            <h3>🎯 Our Mission</h3>
+            <p>To deliver cutting-edge, affordable, and scalable digital solutions that empower businesses to compete and grow in the digital economy — with honesty, quality, and innovation at our core.</p>
+          </div>
+          <div class="mv-card">
+            <h3>🔭 Our Vision</h3>
+            <p>To become India's most trusted digital solutions partner — known for building products that not just function beautifully but create real business impact for every client we serve.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <section>
+    <div class="section-label">What We Stand For</div>
+    <h2 class="section-title">Our Core <span class="gold">Values</span></h2>
+    <div class="values-grid">
+      <div class="val-card fade-up"><div class="val-icon">⚡</div><h4>Innovation</h4><p>We embrace new technologies and push creative boundaries to deliver solutions that are ahead of the curve.</p></div>
+      <div class="val-card fade-up"><div class="val-icon">🤝</div><h4>Integrity</h4><p>Transparent pricing, honest communication, and no shortcuts. What we promise, we deliver.</p></div>
+      <div class="val-card fade-up"><div class="val-icon">💎</div><h4>Quality</h4><p>We obsess over every detail — clean code, pixel-perfect design, and thorough testing before delivery.</p></div>
+      <div class="val-card fade-up"><div class="val-icon">🚀</div><h4>Growth</h4><p>We build solutions that scale with your business. Your success is our success — it's that simple.</p></div>
+      <div class="val-card fade-up"><div class="val-icon">⏱️</div><h4>Reliability</h4><p>Deadlines are sacred. Our structured process ensures timely delivery without compromising quality.</p></div>
+      <div class="val-card fade-up"><div class="val-icon">❤️</div><h4>Client-First</h4><p>Every decision we make is in the best interest of our client. We're not vendors — we're partners.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Want to Work With Us?</h2>
+    <p>Let's build something great together. Reach out and let's talk about your project.</p>
+    <button class="btn-dark" onclick="navigateTo('contact')">Get In Touch →</button>
+  </div>
+</div>
+
+<!-- ============================================================ SERVICES PAGE ============================================================ -->
+<div id="page-services" class="page">
+  <div class="services-hero">
+    <div class="section-label">What We Offer</div>
+    <h1 class="section-title">Our <span class="gold">Services</span></h1>
+    <p class="section-sub">Comprehensive digital services built with modern technology to solve real business challenges.</p>
+  </div>
+
+  <section style="padding-top:2rem">
+    <div class="service-category fade-up">
+      <div class="cat-header"><span class="cat-num">01</span><h2>🌐 <span class="gold">Web Development</span></h2></div>
+      <div class="service-items">
+        <div class="svc-item">
+          <h4>Static Websites</h4>
+          <p>Lightning-fast, SEO-optimized static sites perfect for portfolios, landing pages, and business brochures.</p>
+          <ul class="svc-features">
+            <li>HTML / CSS / JavaScript</li><li>Super fast loading</li><li>Mobile-first responsive</li><li>SEO optimized</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>Dynamic Websites</h4>
+          <p>CMS-powered websites with React or Next.js that allow easy content management and dynamic functionality.</p>
+          <ul class="svc-features">
+            <li>React.js / Next.js</li><li>CMS Integration</li><li>Database-driven</li><li>User authentication</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>E-Commerce Solutions</h4>
+          <p>Full-featured online stores with product management, cart, payments, and order tracking systems.</p>
+          <ul class="svc-features">
+            <li>Custom cart &amp; checkout</li><li>Payment gateway (Razorpay, Stripe)</li><li>Inventory management</li><li>Admin dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category fade-up" style="margin-top:3rem">
+      <div class="cat-header"><span class="cat-num">02</span><h2>📱 <span class="gold">Mobile App Development</span></h2></div>
+      <div class="service-items">
+        <div class="svc-item">
+          <h4>Android Apps</h4>
+          <p>Native Android applications built with Kotlin &amp; Java for high performance on all Android devices.</p>
+          <ul class="svc-features">
+            <li>Kotlin / Java</li><li>Google Play Store publish</li><li>Push notifications</li><li>Offline capability</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>iOS Apps</h4>
+          <p>Sleek iOS apps built with Swift, delivering the premium Apple experience your users expect.</p>
+          <ul class="svc-features">
+            <li>Swift / SwiftUI</li><li>App Store publish</li><li>Apple Pay integration</li><li>iCloud sync</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>Cross-Platform Apps</h4>
+          <p>Build once, deploy everywhere with Flutter or React Native — same codebase, native performance.</p>
+          <ul class="svc-features">
+            <li>Flutter / React Native</li><li>Single codebase</li><li>Native UI components</li><li>Cost-effective</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-category fade-up" style="margin-top:3rem">
+      <div class="cat-header"><span class="cat-num">03</span><h2>💻 <span class="gold">Web Applications</span></h2></div>
+      <div class="service-items">
+        <div class="svc-item">
+          <h4>CRM Systems</h4>
+          <p>Custom customer relationship management systems that centralize your sales, support, and client data.</p>
+          <ul class="svc-features">
+            <li>Lead &amp; pipeline management</li><li>Client communication logs</li><li>Reports &amp; analytics</li><li>Role-based access</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>Admin Dashboards</h4>
+          <p>Powerful backend admin panels for managing your business data, users, content, and operations efficiently.</p>
+          <ul class="svc-features">
+            <li>Real-time analytics</li><li>CRUD operations</li><li>Export &amp; reports</li><li>Responsive design</li>
+          </ul>
+        </div>
+        <div class="svc-item">
+          <h4>SaaS Products</h4>
+          <p>Full-stack SaaS applications with subscription billing, multi-tenancy, and cloud-ready architecture.</p>
+          <ul class="svc-features">
+            <li>Multi-tenant architecture</li><li>Subscription billing</li><li>API-first design</li><li>Scalable cloud deploy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <div class="process-section fade-up">
+    <div class="section-label" style="padding:0 0 .5rem">How We Work</div>
+    <h2 class="section-title">Our <span class="gold">Process</span></h2>
+    <div class="process-steps" style="margin-top:3rem">
+      <div class="step"><div class="step-num">01</div><h4>Discovery</h4><p>We understand your goals, requirements &amp; target audience deeply.</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Design</h4><p>Wireframes, UI mockups &amp; prototype approval before any coding.</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Develop</h4><p>Clean, scalable code built with modern tech stack &amp; best practices.</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Test</h4><p>Rigorous QA across devices, browsers &amp; edge cases before launch.</p></div>
+      <div class="step"><div class="step-num">05</div><h4>Launch</h4><p>Smooth deployment with zero downtime and post-launch monitoring.</p></div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <h2>Let's Discuss Your Project</h2>
+    <p>Share your requirements and get a tailored quote within 24 hours.</p>
+    <button class="btn-dark" onclick="navigateTo('contact')">Get a Free Quote →</button>
+  </div>
+</div>
+
+<!-- ============================================================ PORTFOLIO PAGE ============================================================ -->
+<div id="page-portfolio" class="page">
+  <div class="portfolio-hero" style="padding:10rem 5% 4rem">
+    <div class="section-label">Our Work</div>
+    <h1 class="section-title">Project <span class="gold">Portfolio</span></h1>
+    <p class="section-sub">A curated showcase of projects we've built — each one a story of problem-solving, collaboration, and quality delivery.</p>
+  </div>
+
+  <section style="padding-top:1rem">
+    <div class="portfolio-filter">
+      <button class="filter-btn active" onclick="filterProjects(this,'all')">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects(this,'web')">Web Dev</button>
+      <button class="filter-btn" onclick="filterProjects(this,'app')">Mobile Apps</button>
+      <button class="filter-btn" onclick="filterProjects(this,'saas')">SaaS / CRM</button>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="port-card fade-up" data-cat="web">
+        <div class="port-img"><div class="port-img-inner">ShopNow</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>ShopNow E-Commerce Platform</h3>
+          <p>A complete e-commerce solution with multi-vendor support, payment integration, and inventory management.</p>
+          <div class="port-tech"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="saas">
+        <div class="port-img"><div class="port-img-inner">CRM Pro</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>CRM Pro — Sales Management</h3>
+          <p>B2B CRM with pipeline tracking, automated follow-ups, team collaboration and detailed reporting.</p>
+          <div class="port-tech"><span class="tech-tag">React</span><span class="tech-tag">Express</span><span class="tech-tag">MySQL</span><span class="tech-tag">JWT</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="app">
+        <div class="port-img"><div class="port-img-inner">FitTrack</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>FitTrack Mobile App</h3>
+          <p>Cross-platform fitness app with workout builder, nutrition tracker &amp; social progress sharing.</p>
+          <div class="port-tech"><span class="tech-tag">Flutter</span><span class="tech-tag">Firebase</span><span class="tech-tag">Dart</span><span class="tech-tag">REST API</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="web">
+        <div class="port-img"><div class="port-img-inner">LawFirm</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>LawFirm Corporate Website</h3>
+          <p>Premium corporate site for a Chennai law firm with case portfolio, blog &amp; client portal.</p>
+          <div class="port-tech"><span class="tech-tag">Next.js</span><span class="tech-tag">Tailwind</span><span class="tech-tag">CMS</span><span class="tech-tag">SEO</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="saas">
+        <div class="port-img"><div class="port-img-inner">InventIQ</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>InventIQ — Stock Management SaaS</h3>
+          <p>Multi-branch inventory management SaaS with barcode scanning, alerts and cloud sync.</p>
+          <div class="port-tech"><span class="tech-tag">React</span><span class="tech-tag">Django</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">AWS</span></div>
+        </div>
+      </div>
+      <div class="port-card fade-up" data-cat="app">
+        <div class="port-img"><div class="port-img-inner">DeliverX</div><div class="port-overlay"><button class="port-overlay-btn">View Details</button></div></div>
+        <div class="port-info">
+          <h3>DeliverX — Delivery Tracking App</h3>
+          <p>Real-time delivery tracking Android app with driver management, live maps &amp; customer OTP.</p>
+          <div class="port-tech"><span class="tech-tag">Android</span><span class="tech-tag">Kotlin</span><span class="tech-tag">Google Maps</span><span class="tech-tag">Firebase</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner" style="margin-top:4rem">
+    <h2>Have a Project in Mind?</h2>
+    <p>We'd love to add your project to this portfolio. Let's talk!</p>
+    <button class="btn-dark" onclick="navigateTo('contact')">Start Your Project →</button>
+  </div>
+</div>
+
+<!-- ============================================================ BLOG PAGE ============================================================ -->
+<div id="page-blog" class="page">
+  <div class="blog-hero">
+    <div class="section-label">Knowledge Hub</div>
+    <h1 class="section-title">VMTSynexis <span class="gold">Blog</span></h1>
+    <p class="section-sub">Insights, guides and trends in web development, mobile apps, and digital growth for businesses.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card fade-up">
+      <div class="blog-img">🌐<div class="blog-cat">Web Design</div></div>
+      <div class="blog-body">
+        <div class="blog-date">May 2025</div>
+        <h3>Best Website Design Trends in 2025 You Need to Know</h3>
+        <p>From glassmorphism to AI-driven layouts — discover the design trends dominating the web in 2025 and how to use them.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">🏢<div class="blog-cat">Business</div></div>
+      <div class="blog-body">
+        <div class="blog-date">April 2025</div>
+        <h3>Why Every Business Needs a Website in 2025 (And What Happens If You Don't)</h3>
+        <p>In a world where your customer Googles before they buy, not having a website is like not existing. Here's why it matters.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">📱<div class="blog-cat">Mobile Apps</div></div>
+      <div class="blog-body">
+        <div class="blog-date">March 2025</div>
+        <h3>Flutter vs React Native in 2025 — The Complete Guide for Businesses</h3>
+        <p>Should you choose Flutter or React Native for your cross-platform app? We break down costs, performance, and use cases.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">🔍<div class="blog-cat">SEO</div></div>
+      <div class="blog-body">
+        <div class="blog-date">February 2025</div>
+        <h3>Technical SEO Checklist for 2025 — Rank Higher Without Paid Ads</h3>
+        <p>A practical, developer-friendly checklist covering Core Web Vitals, structured data, and technical fixes that move the needle.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">⚙️<div class="blog-cat">Development</div></div>
+      <div class="blog-body">
+        <div class="blog-date">January 2025</div>
+        <h3>Building a SaaS Product from Scratch — A Developer's Honest Guide</h3>
+        <p>From idea to MVP to scaling — the real challenges of building a SaaS and how to avoid the most common pitfalls.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+    <div class="blog-card fade-up">
+      <div class="blog-img">💡<div class="blog-cat">Startup</div></div>
+      <div class="blog-body">
+        <div class="blog-date">December 2024</div>
+        <h3>How Much Does It Cost to Build an App in India in 2025?</h3>
+        <p>A transparent breakdown of app development costs in India — what affects pricing and how to budget smartly.</p>
+        <div class="blog-read">Read Article →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CONTACT PAGE ============================================================ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <div class="section-label">Reach Out</div>
+    <h1 class="section-title">Let's <span class="gold">Connect</span></h1>
+    <p class="section-sub">Have a project in mind? A question? Or just want to say hello? We'd love to hear from you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <h3>Get In <span class="gold">Touch</span></h3>
+      <p>We typically respond within 2-4 business hours. Fill out the form and we'll get back to you with a tailored quote or answer to your query.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><strong>Email</strong><span>vmtsynexis@gmail.com</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Phone / WhatsApp</strong><span>+91 9789878844</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Location</strong><span>Chennai, Tamil Nadu, India</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div><strong>Working Hours</strong><span>Mon – Sat: 9:00 AM – 7:00 PM IST</span></div>
+        </div>
+      </div>
+      <h4 style="font-family:var(--font-head);font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem">Follow Us</h4>
+      <div class="social-links">
+        <a href="https://linkedin.com" target="_blank" class="soc-link" title="LinkedIn">in</a>
+        <a href="https://github.com" target="_blank" class="soc-link" title="GitHub">gh</a>
+        <a href="https://instagram.com" target="_blank" class="soc-link" title="Instagram">ig</a>
+        <a href="https://twitter.com" target="_blank" class="soc-link" title="Twitter">tw</a>
+        <a href="https://wa.me/919789878844" target="_blank" class="soc-link" title="WhatsApp" style="color:#25D366;border-color:#25D366">wa</a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap fade-up">
+      <h3 class="form-title">Send Us a Message</h3>
+      <p class="form-sub">All enquiries are responded to within 24 hours.</p>
+      <form id="contact-form" onsubmit="sendEmail(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="first_name" placeholder="Rahul" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="last_name" placeholder="Kumar" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="rahul@example.com" required/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required *</label>
+          <select name="service" required>
+            <option value="">— Select a Service —</option>
+            <option>Static Website</option>
+            <option>Dynamic Website</option>
+            <option>E-Commerce Website</option>
+            <option>Android App</option>
+            <option>iOS App</option>
+            <option>Cross-Platform App (Flutter)</option>
+            <option>CRM / Admin Dashboard</option>
+            <option>SaaS Product</option>
+            <option>UI/UX Design</option>
+            <option>SEO &amp; Digital Marketing</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project Budget</label>
+          <select name="budget">
+            <option value="">— Select Budget Range —</option>
+            <option>Under ₹10,000</option>
+            <option>₹10,000 – ₹30,000</option>
+            <option>₹30,000 – ₹75,000</option>
+            <option>₹75,000 – ₹2,00,000</option>
+            <option>₹2,00,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message / Project Details *</label>
+          <textarea name="message" placeholder="Tell us about your project — what you need, your timeline, any specific requirements..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="submit-btn" style="width:100%;justify-content:center;font-size:.9rem">
+          Send Message ↗
+        </button>
+        <div class="form-status" id="form-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAP EMBED -->
+  <div class="map-wrap">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title" style="margin-bottom:1.5rem">Our <span class="gold">Location</span></h2>
+    <div class="map-container">
+      <!-- Replace the iframe below with your actual Google Maps embed -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d248849.90089349896!2d80.06929867968748!3d13.047672846088738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1717000000000!5m2!1sen!2sin"
+        width="100%" height="300" style="border:0;filter:invert(90%) hue-rotate(180deg)" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="cursor:default;margin-bottom:.5rem">
+        <div class="logo-mark">VM</div>VMT<span>Synexis</span>
+      </div>
+      <p>Future-ready digital solutions for businesses of all sizes. Web, Mobile &amp; Software development from Chennai, India.</p>
+      <div class="social-links">
+        <a href="#" class="soc-link">in</a>
+        <a href="#" class="soc-link">gh</a>
+        <a href="#" class="soc-link">ig</a>
+        <a href="#" class="soc-link">tw</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a onclick="navigateTo('services')">Web Development</a></li>
+        <li><a onclick="navigateTo('services')">Mobile Apps</a></li>
+        <li><a onclick="navigateTo('services')">Web Applications</a></li>
+        <li><a onclick="navigateTo('services')">UI/UX Design</a></li>
+        <li><a onclick="navigateTo('services')">SEO &amp; Growth</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="navigateTo('about')">About Us</a></li>
+        <li><a onclick="navigateTo('portfolio')">Portfolio</a></li>
+        <li><a onclick="navigateTo('blog')">Blog</a></li>
+        <li><a onclick="navigateTo('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📧 vmtsynexis@gmail.com</li>
+        <li>📞 +91 XXXXX XXXXX</li>
+        <li>📍 Chennai, Tamil Nadu</li>
+        <li style="color:var(--gold);font-size:.8rem;margin-top:.5rem">Mon–Sat: 9AM–7PM IST</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VMTSynexis. All rights reserved. Built with ❤️ in Chennai.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/91XXXXXXXXXX?text=Hello%20VMTSynexis!%20I%27d%20like%20to%20discuss%20a%20project." target="_blank">
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- SCROLL TO TOP -->
+<div class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// ——— EmailJS Setup ———
+// ⚠️ SETUP INSTRUCTIONS:
+// 1. Go to https://www.emailjs.com and create a free account
+// 2. Add a new Email Service (Gmail recommended)
+// 3. Create an Email Template with these variables:
+//    {{from_name}}, {{from_email}}, {{phone}}, {{service}}, {{budget}}, {{message}}
+// 4. Replace the values below with your actual IDs:
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";       // From EmailJS Dashboard → Account
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";       // From EmailJS → Email Services
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";    // From EmailJS → Email Templates
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+function sendEmail(e) {
+  e.preventDefault();
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  const data = new FormData(form);
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  status.style.display = 'none';
+  status.className = 'form-status';
+
+  const params = {
+    from_name: data.get('first_name') + ' ' + data.get('last_name'),
+    from_email: data.get('email'),
+    phone: data.get('phone') || 'Not provided',
+    service: data.get('service'),
+    budget: data.get('budget') || 'Not specified',
+    message: data.get('message'),
+    to_name: 'VMTSynexis Team'
+  };
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+    .then(() => {
+      status.textContent = '✓ Message sent successfully! We\'ll get back to you within 24 hours.';
+      status.className = 'form-status success';
+      form.reset();
+    })
+    .catch((err) => {
+      console.error('EmailJS error:', err);
+      status.textContent = '✗ Failed to send. Please email us directly at vmtsynexis@gmail.com';
+      status.className = 'form-status error';
+    })
+    .finally(() => {
+      btn.textContent = 'Send Message ↗';
+      btn.disabled = false;
+    });
+}
+
+// ——— Navigation ———
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  window.scrollTo(0, 0);
+  initScrollAnimations();
+}
+
+// ——— Mobile Nav ———
+function toggleMobileNav() { document.getElementById('mobile-nav').classList.toggle('open'); }
+function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+// ——— Navbar scroll effect ———
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 300);
+});
+
+// ——— Portfolio filter ———
+function filterProjects(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ——— Scroll animations ———
+function initScrollAnimations() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => {
+    if (!el.classList.contains('visible')) obs.observe(el);
+  });
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  initScrollAnimations();
+  // Stagger hero content
+  setTimeout(() => document.querySelector('.hero-content')?.classList.add('visible'), 100);
+});
+</script>
+</body>
+</html>
